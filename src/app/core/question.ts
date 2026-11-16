@@ -1,5 +1,8 @@
-/** `ts` = type-checked and run as plain TypeScript. `angular` = compiled in the browser and rendered. */
-export type QuestionKind = 'ts' | 'angular';
+/**
+ * `ts` = type-checked and run as plain TypeScript. `angular` = compiled in the browser and rendered.
+ * `csharp` = compiled and run by the .NET runtime in the browser.
+ */
+export type QuestionKind = 'ts' | 'angular' | 'csharp';
 
 export interface Question {
   /** URL part, unique inside its section. Use the file name without the number. */
@@ -26,4 +29,13 @@ export interface Section {
   /** Practice sections hold coding exercises instead of questions. */
   practice?: boolean;
   questions: Question[];
+}
+
+/** One interview: a language or framework with its own list of sections. */
+export interface Track {
+  /** URL part. Use the folder name. */
+  slug: string;
+  title: string;
+  description: string;
+  sections: Section[];
 }

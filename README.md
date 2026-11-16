@@ -1,6 +1,7 @@
-# Angular interview
+# Interview questions
 
-A small Angular 22 app for interviewing interns and junior developers about **TypeScript and Angular**.
+A small Angular 22 app for interviewing interns and junior developers. The front page offers two
+interviews: **Angular & TypeScript** and **C#**.
 
 Every question is one page: a question, a code sample of 10 lines or less, a **Run** button, a hint and
 talking points for the interviewer. The code is editable, so you can ask "what if we change this line?"
@@ -9,6 +10,8 @@ and try it right away.
 - TypeScript samples are **type-checked and run** in the browser. Type errors are listed, and the code
   still runs — a good start for "types do not exist at runtime".
 - Angular samples are **compiled and rendered** in the browser, as a real, isolated Angular application.
+- C# samples are **compiled and run** in the browser by the real C# compiler (Roslyn on WebAssembly).
+  Errors and nullable warnings are listed with their line.
 - The last section holds **coding exercises** for when you want to see the candidate write code.
 
 There is no scoring and no result sheet. You decide.
@@ -23,14 +26,27 @@ npm install
 npm start
 ```
 
-Open http://localhost:4200. Use `npm start` for interviews: the development mode shows Angular's
+Open http://localhost:4200. The C# interview needs one more step, once (see below). Use `npm start` for interviews: the development mode shows Angular's
 helpful template errors (for example a component missing in `imports`).
 
-| Command         | What it does                                  |
-| --------------- | --------------------------------------------- |
-| `npm start`     | Development server with live reload           |
-| `npm test`      | Unit tests (Vitest)                           |
-| `npm run build` | Production build in `dist/angular-interview/` |
+| Command                | What it does                                  |
+| ---------------------- | --------------------------------------------- |
+| `npm start`            | Development server with live reload           |
+| `npm test`             | Unit tests (Vitest)                           |
+| `npm run build`        | Production build in `dist/angular-interview/` |
+| `npm run build:csharp` | Builds the C# runner into `public/csharp`     |
+
+### The C# runner
+
+To run C# samples, build the runner once. It needs the [.NET 10 SDK](https://dotnet.microsoft.com/download):
+
+```bash
+npm run build:csharp
+```
+
+This publishes the small project in `csharp-runner/` (about 40 MB of .NET runtime and compiler) into
+`public/csharp`. The folder is not in git. Without it everything else works, and running a C# sample
+shows a message with this command. The browser downloads the runner on the first C# run only.
 
 ## How to use it in an interview
 
@@ -43,25 +59,33 @@ The questions are in the recommended order. Questions marked `junior` are harder
 
 ## Add a question
 
-Questions live in `src/app/questions`. Folders and files are numbered in the order of asking:
+Questions live in `src/app/questions`, one folder per interview. Sections and files are numbered in
+the order of asking:
 
 ```
 src/app/questions/
-  index.ts                     the list of sections
-  01-typescript-basics/
-    index.ts                   the list of questions in this section
-    01-let-const.ts            one question
-    02-type-inference.ts
-  ...
-  09-practice/                 coding exercises
+  index.ts                       the list of interviews (front page selector)
+  angular/
+    index.ts                     the list of sections
+    01-typescript-basics/
+      index.ts                   the list of questions in this section
+      01-let-const.ts            one question
+      02-type-inference.ts
+    ...
+    09-practice/                 coding exercises
+  csharp/
+    01-csharp-basics/
+    ...
+    06-practice/
 ```
 
 1. Copy a question file in the section, and give it the next number, e.g. `07-my-topic.ts`.
-2. Fill in the fields (see `src/app/core/question.ts`). `kind` is `'ts'` or `'angular'`.
+2. Fill in the fields (see `src/app/core/question.ts`). `kind` is `'ts'`, `'angular'` or `'csharp'`.
 3. Add it to the `index.ts` of the section: one `import` and one entry in `questions`.
 
 The position in the `questions` array decides the order and the number on screen. To add a section,
-create a folder with an `index.ts` and add it to `src/app/questions/index.ts`.
+create a folder with an `index.ts` and add it to the `index.ts` of the interview. A new interview
+(another language) is a new folder next to `angular` and `csharp`, added to `src/app/questions/index.ts`.
 
 `npm test` checks every question: unique URL, a hint, an answer, and at most 10 lines of code
 (practice exercises may be longer).
@@ -70,6 +94,10 @@ create a folder with an `index.ts` and add it to `src/app/questions/index.ts`.
 
 - The code is a template string, so write a backtick as `` \` `` and `${` as `\${`.
 - `'ts'` samples: plain TypeScript in strict mode. Use `console.log` to show results.
+- `'csharp'` samples: a program with top-level statements; declare types below them. Use
+  `Console.WriteLine`. `System`, `System.Linq`, `System.Collections.Generic` and `System.Threading.Tasks`
+  are imported. `await` works. Compile errors stop the program, warnings do not. `Console.ReadLine` and
+  blocking calls like `Thread.Sleep` or `.Result` do not work in a browser.
 - `'angular'` samples:
   - The root component must be a class named `App`. Without it, only the console is shown.
   - No `import` lines are needed: the APIs of `@angular/core`, `@angular/common`, `@angular/common/http`,
@@ -87,7 +115,8 @@ The app uses hash URLs (`#/q/...`) and a relative base path, so the build works 
 1. In the repository: **Settings → Pages → Source: GitHub Actions**.
 2. **Actions → Deploy to GitHub Pages → Run workflow**.
 
-The workflow is in `.github/workflows/deploy-pages.yml`. It runs the tests, builds and publishes.
+The workflow is in `.github/workflows/deploy-pages.yml`. It builds the C# runner, runs the tests, builds
+and publishes.
 
 ## How it works
 
@@ -96,9 +125,11 @@ The workflow is in `.github/workflows/deploy-pages.yml`. It runs the tests, buil
 | `src/app/questions/` | The questions. This is the only place to touch for new content.         |
 | `src/app/core/`      | The `Question` type, the ordered catalog, a tiny syntax highlighter     |
 | `src/app/runner/`    | Compiles and runs samples: type check, sandbox console, Angular runtime |
+| `csharp-runner/`     | The .NET project that compiles and runs C# samples in the browser       |
 | `src/app/pages/`     | The overview page and the question page                                 |
 | `src/app/ui/`        | The code editor (a textarea, no library) and inline code text           |
 
 Dependencies are only Angular, RxJS and the TypeScript compiler that every Angular project already has.
+The C# runner uses two NuGet packages: the C# compiler and its reference assemblies.
 The compiler (about 9 MB, 1.5 MB compressed) and the Angular JIT runtime are loaded on the first **Run**,
 not at start.

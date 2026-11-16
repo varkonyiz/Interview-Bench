@@ -2,7 +2,7 @@ import { Service, signal } from '@angular/core';
 import { QuestionKind } from '../core/question';
 import type * as TS from 'typescript';
 import type { Diagnostic } from './compiler';
-import { LogLine, Sandbox } from './sandbox';
+import { LogLevel, LogLine, Sandbox } from './sandbox';
 
 const readLib = async (name: string) => {
   const response = await fetch(new URL(`ts-lib/${name}`, document.baseURI));
@@ -21,6 +21,35 @@ function loadTypeScript(): Promise<typeof TS> {
     script.onerror = () => reject(new Error('Cannot load the TypeScript compiler'));
     document.head.append(script);
   }));
+}
+
+interface CSharpRunner {
+  /** Returns JSON: `{ diagnostics, ran }`. Console output arrives through `write` while it runs. */
+  Run(run: number, code: string): Promise<string>;
+}
+
+let csharp: Promise<CSharpRunner> | undefined;
+let csharpRuns = 0;
+const csharpOutput = new Map<number, Sandbox>();
+
+/** The .NET runtime with the C# compiler. Built by `npm run build:csharp`, loaded on the first C# run. */
+function loadCSharp(): Promise<CSharpRunner> {
+  return (csharp ??= (async () => {
+    try {
+      const url = new URL('csharp/_framework/dotnet.js', document.baseURI).href;
+      const { dotnet } = await import(/* @vite-ignore */ url);
+      const { setModuleImports, getAssemblyExports, getConfig } = await dotnet.create();
+      setModuleImports('host', {
+        write: (run: number, level: LogLevel, text: string) =>
+          csharpOutput.get(run)?.print(level, [text]),
+      });
+      return (await getAssemblyExports(getConfig().mainAssemblyName)).Runner;
+    } catch (error) {
+      csharp = undefined;
+      console.error(error);
+      throw new Error('Cannot load the C# runner. Build it once with: npm run build:csharp');
+    }
+  })());
 }
 
 /** Compiles and runs the code of a question, and collects everything there is to show. */
@@ -42,6 +71,23 @@ export class Runner {
       this.lines.update((lines) => [...(lines ?? []), line]),
     ));
     try {
+      if (kind === 'csharp') {
+        const runner = await loadCSharp();
+        if (this.sandbox !== sandbox) return;
+        const run = ++csharpRuns;
+        csharpOutput.set(run, sandbox);
+        // The output arrives line by line while the program runs, so the console must be ready first.
+        this.lines.set([]);
+        const result = await runner.Run(run, code).finally(() => csharpOutput.delete(run));
+        const { diagnostics, ran } = JSON.parse(result) as {
+          diagnostics: Diagnostic[];
+          ran: boolean;
+        };
+        if (this.sandbox !== sandbox) return;
+        this.diagnostics.set(diagnostics);
+        if (!ran) this.lines.set(null);
+        return;
+      }
       const { compileTypeScript, compileAngular } = await import('./compiler');
       const ts = await loadTypeScript();
       if (kind === 'ts') {

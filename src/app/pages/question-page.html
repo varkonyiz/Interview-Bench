@@ -1,6 +1,6 @@
 @if (entry(); as e) {
   <p class="crumbs">
-    {{ e.section.title }} · question {{ e.position }} of {{ total }}
+    {{ e.section.title }} · question {{ e.position }} of {{ catalog().length }}
     @if (e.question.level) {
       <span class="badge">{{ e.question.level }}</span>
     }
@@ -10,7 +10,7 @@
   </h1>
   <p class="question"><app-rich-text [text]="e.question.question" /></p>
 
-  <app-code-editor [(code)]="code" (submitted)="run()" />
+  <app-code-editor [(code)]="code" [language]="language()" (submitted)="run()" />
 
   <div class="toolbar">
     <button class="button primary" (click)="run()" [disabled]="runner.busy()" title="Ctrl + Enter">
@@ -53,7 +53,19 @@
 
   @if (runner.diagnostics().length) {
     <section class="panel">
-      <h2>{{ e.question.kind === 'ts' ? 'Type check (the code still runs)' : 'Syntax errors' }}</h2>
+      <h2>
+        @switch (e.question.kind) {
+          @case ('ts') {
+            Type check (the code still runs)
+          }
+          @case ('csharp') {
+            Compiler (errors stop the program, warnings do not)
+          }
+          @default {
+            Syntax errors
+          }
+        }
+      </h2>
       <ul class="output">
         @for (d of runner.diagnostics(); track $index) {
           <li class="warn">Line {{ d.line }}: {{ d.message }}</li>
@@ -92,7 +104,7 @@
     @if (next(); as n) {
       <a class="button" [routerLink]="n.link">{{ n.number }} {{ n.question.title }} →</a>
     } @else {
-      <a class="button" routerLink="/">Back to overview</a>
+      <a class="button" [routerLink]="['/t', track()]">Back to overview</a>
     }
   </nav>
 } @else {

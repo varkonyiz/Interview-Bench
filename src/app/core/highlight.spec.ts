@@ -16,6 +16,11 @@ describe('highlight', () => {
     expect(highlight('// let it be')).toBe('<span class="tok-c">// let it be</span>');
   });
 
+  it('knows the keywords of each language', () => {
+    expect(highlight('foreach', 'csharp')).toBe('<span class="tok-k">foreach</span>');
+    expect(highlight('foreach', 'ts')).toBe('foreach');
+  });
+
   it('escapes HTML', () => {
     expect(highlight('a < b && `<p>`')).toBe(
       'a &lt; b &amp;&amp; <span class="tok-s">`&lt;p&gt;`</span>',

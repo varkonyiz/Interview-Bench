@@ -1,5 +1,5 @@
-import { Component, computed, model, output } from '@angular/core';
-import { highlight } from '../core/highlight';
+import { Component, computed, input, model, output } from '@angular/core';
+import { Language, highlight } from '../core/highlight';
 
 /** A textarea on top of a highlighted copy of its text. No editor library needed. */
 @Component({
@@ -20,10 +20,11 @@ import { highlight } from '../core/highlight';
 })
 export class CodeEditor {
   readonly code = model.required<string>();
+  readonly language = input<Language>('ts');
   /** Ctrl+Enter or Cmd+Enter. */
   readonly submitted = output<void>();
 
-  protected readonly html = computed(() => highlight(this.code()) + '\n');
+  protected readonly html = computed(() => highlight(this.code(), this.language()) + '\n');
 
   protected onKeydown(event: KeyboardEvent): void {
     const area = event.target as HTMLTextAreaElement;

@@ -186,6 +186,36 @@ code {
   font: inherit;
 }
 
+.tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.track {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+}
+.track span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.track:hover,
+.track.active {
+  border-color: var(--accent);
+}
+.track.active strong {
+  color: var(--accent);
+}
+
 .toc {
   margin: 0;
   padding: 0;
