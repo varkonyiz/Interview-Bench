@@ -1,0 +1,41 @@
+# Publishes the app to GitHub Pages.
+# One-time setup: repository Settings > Pages > Source: "GitHub Actions".
+# Then start it by hand: Actions > "Deploy to GitHub Pages" > Run workflow.
+# To publish on every push to main, add this under "on:":
+#   push:
+#     branches: [main]
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/angular-interview/browser
+      - id: deployment
+        uses: actions/deploy-pages@v4

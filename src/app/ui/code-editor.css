@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+:host:focus-within {
+  border-color: var(--accent);
+}
+.sizer {
+  position: relative;
+  display: inline-block;
+  min-width: 100%;
+  vertical-align: top;
+}
+pre,
+textarea {
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 2;
+}
+pre {
+  color: var(--code-fg);
+  min-height: 3em;
+}
+textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--code-fg);
+  outline: none;
+}

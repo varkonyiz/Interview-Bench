@@ -1,0 +1,101 @@
+@if (entry(); as e) {
+  <p class="crumbs">
+    {{ e.section.title }} · question {{ e.position }} of {{ total }}
+    @if (e.question.level) {
+      <span class="badge">{{ e.question.level }}</span>
+    }
+  </p>
+  <h1>
+    <span class="num">{{ e.number }}</span> {{ e.question.title }}
+  </h1>
+  <p class="question"><app-rich-text [text]="e.question.question" /></p>
+
+  <app-code-editor [(code)]="code" (submitted)="run()" />
+
+  <div class="toolbar">
+    <button class="button primary" (click)="run()" [disabled]="runner.busy()" title="Ctrl + Enter">
+      {{ runner.busy() ? 'Running…' : '▶ Run' }}
+    </button>
+    <button class="button" (click)="restore()" [disabled]="!edited() && runner.lines() === null">
+      Reset
+    </button>
+    <span class="spacer"></span>
+    <button class="button" (click)="hintShown.set(!hintShown())" [attr.aria-expanded]="hintShown()">
+      💡 Hint
+    </button>
+    <button
+      class="button"
+      (click)="answerShown.set(!answerShown())"
+      [attr.aria-expanded]="answerShown()"
+    >
+      Answer
+    </button>
+  </div>
+
+  @if (hintShown()) {
+    <aside class="note hint">
+      <strong>Hint:</strong> <app-rich-text [text]="e.question.hint" />
+    </aside>
+  }
+  @if (answerShown()) {
+    <aside class="note answer">
+      <strong>Talking points</strong>
+      <ul>
+        @for (point of e.question.answer; track $index) {
+          <li><app-rich-text [text]="point" /></li>
+        }
+      </ul>
+      @if (e.question.solution; as solution) {
+        <pre class="output">{{ solution }}</pre>
+      }
+    </aside>
+  }
+
+  @if (runner.diagnostics().length) {
+    <section class="panel">
+      <h2>{{ e.question.kind === 'ts' ? 'Type check (the code still runs)' : 'Syntax errors' }}</h2>
+      <ul class="output">
+        @for (d of runner.diagnostics(); track $index) {
+          <li class="warn">Line {{ d.line }}: {{ d.message }}</li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (e.question.kind === 'angular') {
+    <section class="panel" [hidden]="!runner.mounted()">
+      <h2>Result</h2>
+      <div class="preview" #preview></div>
+    </section>
+  }
+
+  @if (runner.lines(); as lines) {
+    @if (lines.length || !runner.mounted()) {
+      <section class="panel">
+        <h2>Console</h2>
+        <ul class="output" aria-live="polite">
+          @for (line of lines; track $index) {
+            <li [class]="line.level">{{ line.text }}</li>
+          } @empty {
+            <li class="muted">(no output)</li>
+          }
+        </ul>
+      </section>
+    }
+  }
+
+  <nav class="pager">
+    @if (previous(); as p) {
+      <a class="button" [routerLink]="p.link">← {{ p.number }} {{ p.question.title }}</a>
+    }
+    <span class="spacer"></span>
+    @if (next(); as n) {
+      <a class="button" [routerLink]="n.link">{{ n.number }} {{ n.question.title }} →</a>
+    } @else {
+      <a class="button" routerLink="/">Back to overview</a>
+    }
+  </nav>
+} @else {
+  <h1>Question not found</h1>
+  <a class="button" routerLink="/">Back to overview</a>
+}
