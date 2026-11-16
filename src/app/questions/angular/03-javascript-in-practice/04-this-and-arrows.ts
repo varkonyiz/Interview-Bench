@@ -4,7 +4,6 @@ export default {
   slug: 'this-and-arrows',
   title: 'this and arrow functions',
   kind: 'ts',
-  level: 'junior',
   question: 'We take both functions out of the object and call them. What happens?',
   code: `class Timer {
   seconds = 0;

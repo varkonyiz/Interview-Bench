@@ -4,7 +4,6 @@ export default {
   slug: 'async-errors',
   title: 'Errors in async code',
   kind: 'ts',
-  level: 'junior',
   question: 'One of the two requests fails. What is printed?',
   code: `async function load(id: number) {
   if (id === 2) throw new Error('not found');

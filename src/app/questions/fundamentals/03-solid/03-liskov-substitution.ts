@@ -4,7 +4,6 @@ export default {
   slug: 'liskov-substitution',
   title: 'L: Liskov substitution',
   kind: 'ts',
-  level: 'junior',
   question: '`migrate` works with any `Bird`. What happens here, and which class breaks the rule?',
   code: `class Bird { fly() { return 'flying'; } }
 class Sparrow extends Bird {}

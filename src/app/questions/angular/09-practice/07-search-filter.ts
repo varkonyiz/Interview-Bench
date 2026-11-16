@@ -4,7 +4,6 @@ export default {
   slug: 'search-filter',
   title: 'Filter a list',
   kind: 'angular',
-  level: 'junior',
   question:
     'Add a search box: show only the users whose name contains the text. Show "No users found" when the list is empty.',
   code: `interface User { id: number; name: string; role: string; }

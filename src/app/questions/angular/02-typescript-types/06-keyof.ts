@@ -4,7 +4,6 @@ export default {
   slug: 'keyof',
   title: 'keyof and generic constraints',
   kind: 'ts',
-  level: 'junior',
   question:
     'What does `K extends keyof T` mean? What is the type of `name`, and what happens when you uncomment the last line?',
   code: `const user = { id: 1, name: 'Anna' };

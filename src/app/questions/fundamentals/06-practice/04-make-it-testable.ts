@@ -4,7 +4,6 @@ export default {
   slug: 'make-it-testable',
   title: 'Make it testable',
   kind: 'ts',
-  level: 'junior',
   question:
     'Write a test for "the tenth order is free". Why is that hard? Change the design so that it becomes easy.',
   code: `const check = (name: string, ok: boolean) => console.log(ok ? '✅' : '❌', name);

@@ -4,7 +4,6 @@ export default {
   slug: 'deferred-execution',
   title: 'LINQ runs later',
   kind: 'csharp',
-  level: 'junior',
   question:
     'Both queries are the same, but we add a number afterwards. What do the two counts print?',
   code: `var numbers = new List<int> { 1, 2, 3 };

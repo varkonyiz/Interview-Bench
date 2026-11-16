@@ -56,9 +56,6 @@ function rememberedTrack(): string | null {
                   @if (entry.question.kind === 'angular') {
                     <span class="badge ng">Angular</span>
                   }
-                  @if (entry.question.level) {
-                    <span class="badge">{{ entry.question.level }}</span>
-                  }
                 </a>
               </li>
             }

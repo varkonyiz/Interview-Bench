@@ -4,7 +4,6 @@ export default {
   slug: 'struct-and-class',
   title: 'struct and class',
   kind: 'csharp',
-  level: 'junior',
   question: 'The two types look the same. What is printed, and why is it different?',
   code: `var s1 = new PointStruct { X = 1 };
 var s2 = s1;

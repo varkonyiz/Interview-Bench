@@ -56,7 +56,7 @@ shows a message with this command. The browser downloads the runner on the first
 3. Change the code together: uncomment a line, break something, fix something.
 4. **Hint** helps the candidate. **Answer** shows the talking points and follow-up questions.
 
-The questions are in the recommended order. Questions marked `junior` are harder: skip them for interns.
+The questions are in the recommended order: each section starts easy and gets harder.
 
 ## Add a question
 
@@ -122,6 +122,15 @@ The app uses hash URLs (`#/q/...`) and a relative base path, so the build works 
 
 The workflow is in `.github/workflows/deploy-pages.yml`. It builds the C# runner, runs the tests, builds
 and publishes.
+
+## Release
+
+**Actions → Release → Run workflow**, and enter a version such as `1.2.0`.
+
+The workflow (`.github/workflows/release.yml`) runs the tests, makes a production build including the C#
+runner, and publishes a GitHub release `v1.2.0` with `interview-1.2.0.zip` attached. The zip is the
+complete static site: unpack it on any web server or open it with a local one, e.g. `npx http-server`.
+The version is stamped into `version.json` inside the package.
 
 ## How it works
 

@@ -4,7 +4,6 @@ export default {
   slug: 'replace-the-if-chain',
   title: 'Replace the if chain',
   kind: 'ts',
-  level: 'junior',
   question:
     'A new country is added every month. Change the code so that adding a country does not touch `shippingCost`.',
   code: `function shippingCost(country: string, weight: number): number {

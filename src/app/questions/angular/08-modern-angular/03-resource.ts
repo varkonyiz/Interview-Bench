@@ -4,7 +4,6 @@ export default {
   slug: 'resource',
   title: 'resource: async data as a signal',
   kind: 'angular',
-  level: 'junior',
   question: 'What happens when we click "Next"? Which code starts the loading?',
   code: `const fakeApi = (id: number) => new Promise<string>((done) => setTimeout(() => done('User #' + id), 800));
 @Component({

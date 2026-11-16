@@ -4,7 +4,6 @@ export default {
   slug: 'load-in-parallel',
   title: 'Make it faster',
   kind: 'csharp',
-  level: 'junior',
   question:
     'Loading three users takes 1.5 seconds. Make it take about 0.5 seconds, with the same output.',
   code: `async Task<string> LoadUserAsync(int id)

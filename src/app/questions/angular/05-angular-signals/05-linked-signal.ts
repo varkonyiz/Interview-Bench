@@ -4,7 +4,6 @@ export default {
   slug: 'linked-signal',
   title: 'linkedSignal',
   kind: 'angular',
-  level: 'junior',
   question:
     'Select "L", then switch the sizes. What happens to the selection? Why not use `computed` here?',
   code: `@Component({

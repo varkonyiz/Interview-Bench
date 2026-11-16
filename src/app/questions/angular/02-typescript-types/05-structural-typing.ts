@@ -4,7 +4,6 @@ export default {
   slug: 'structural-typing',
   title: 'Structural typing',
   kind: 'ts',
-  level: 'junior',
   question: 'Both calls pass the same object. Which one does TypeScript accept, and why?',
   code: `interface Point { x: number; y: number; }
 

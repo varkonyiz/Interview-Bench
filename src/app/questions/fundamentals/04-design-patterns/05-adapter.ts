@@ -4,7 +4,6 @@ export default {
   slug: 'adapter',
   title: 'Adapter',
   kind: 'ts',
-  level: 'junior',
   question:
     'Our code wants a `Printer`, but we only have an `OldPrinter`. What does the adapter do?',
   code: `class OldPrinter {

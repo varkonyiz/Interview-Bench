@@ -9,8 +9,6 @@ export interface Question {
   slug: string;
   title: string;
   kind: QuestionKind;
-  /** Mark the harder ones, so the interviewer can skip them for interns. */
-  level?: 'junior';
   /** What we ask. Wrap inline code in `backticks`. */
   question: string;
   /** Starting code of the editor. Keep it at 10 lines or less. */

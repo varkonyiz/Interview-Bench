@@ -4,7 +4,6 @@ export default {
   slug: 'http-resource',
   title: 'httpResource',
   kind: 'angular',
-  level: 'junior',
   question:
     'Compare with "Loading data with HttpClient". What is missing here, and when is the request sent?',
   code: `interface User { id: number; name: string; role: string; }

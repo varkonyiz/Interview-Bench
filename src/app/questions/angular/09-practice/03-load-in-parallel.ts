@@ -4,7 +4,6 @@ export default {
   slug: 'load-in-parallel',
   title: 'Make it faster',
   kind: 'ts',
-  level: 'junior',
   question:
     'Loading three users takes 1.5 seconds. Make it take about 0.5 seconds, with the same output.',
   code: `const loadUser = (id: number) =>

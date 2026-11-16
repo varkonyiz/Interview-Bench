@@ -4,7 +4,6 @@ export default {
   slug: 'interface-segregation',
   title: 'I: interface segregation',
   kind: 'ts',
-  level: 'junior',
   question: 'What is wrong with the `Robot` class? How would you change the interface?',
   code: `interface Staff { work(): string; eat(): string; }
 

@@ -1,10 +1,5 @@
 @if (entry(); as e) {
-  <p class="crumbs">
-    {{ e.section.title }} · question {{ e.position }} of {{ catalog().length }}
-    @if (e.question.level) {
-      <span class="badge">{{ e.question.level }}</span>
-    }
-  </p>
+  <p class="crumbs">{{ e.section.title }} · question {{ e.position }} of {{ catalog().length }}</p>
   <h1>
     <span class="num">{{ e.number }}</span> {{ e.question.title }}
   </h1>

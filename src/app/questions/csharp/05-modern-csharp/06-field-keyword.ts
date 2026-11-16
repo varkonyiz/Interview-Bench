@@ -4,7 +4,6 @@ export default {
   slug: 'field-keyword',
   title: 'Properties with logic: the field keyword',
   kind: 'csharp',
-  level: 'junior',
   question:
     'What does the setter do? What is `field`, and what did we have to write before it existed?',
   code: `var product = new Product { Name = "  Laptop ", Price = -5 };

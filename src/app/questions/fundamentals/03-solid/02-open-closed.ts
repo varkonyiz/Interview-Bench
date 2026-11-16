@@ -4,7 +4,6 @@ export default {
   slug: 'open-closed',
   title: 'O: open for extension, closed for modification',
   kind: 'ts',
-  level: 'junior',
   question:
     'We need a triangle next. Which existing code must be edited? How could a new shape be added without editing `area`?',
   code: `type Shape = { kind: 'circle'; r: number } | { kind: 'square'; side: number };

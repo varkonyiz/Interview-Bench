@@ -4,7 +4,6 @@ export default {
   slug: 'bdd',
   title: 'BDD: behaviour-driven development',
   kind: 'ts',
-  level: 'junior',
   question: 'Read only the comments. Who could have written them? What is the structure?',
   code: `const check = (name: string, ok: boolean) => console.log(ok ? '✅' : '❌', name);
 // Given a cart with two books for 10 € each

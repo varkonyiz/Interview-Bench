@@ -4,7 +4,6 @@ export default {
   slug: 'defer',
   title: '@defer',
   kind: 'angular',
-  level: 'junior',
   question:
     'What will we see before and after clicking? Why would we want to load a part of the page later?',
   code: `@Component({

@@ -4,7 +4,6 @@ export default {
   slug: 'signal-forms',
   title: 'Signal forms',
   kind: 'angular',
-  level: 'junior',
   question:
     'Where does this form keep its data? Compare it with the reactive form of the previous question.',
   code: `@Component({

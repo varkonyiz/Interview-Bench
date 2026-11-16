@@ -4,7 +4,6 @@ export default {
   slug: 'dependency-injection',
   title: 'Dependency injection',
   kind: 'csharp',
-  level: 'junior',
   question: 'Why does `Greeter` get an `IClock` instead of calling `DateTime.Now` itself?',
   code: `var greeter = new Greeter(new FakeClock());
 Console.WriteLine(greeter.Greet());

@@ -4,7 +4,6 @@ export default {
   slug: 'change-detection',
   title: 'Change detection without zone.js',
   kind: 'angular',
-  level: 'junior',
   question:
     'Click "plain later" and wait a second. Then click "signal later". What do you see, and why?',
   code: `@Component({

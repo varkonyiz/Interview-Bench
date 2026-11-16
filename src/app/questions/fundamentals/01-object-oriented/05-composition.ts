@@ -4,7 +4,6 @@ export default {
   slug: 'composition',
   title: 'Composition over inheritance',
   kind: 'ts',
-  level: 'junior',
   question:
     'How does `Car` get its abilities? What would the inheritance version look like, and what is its problem?',
   code: `class Engine { start() { return 'engine on'; } }
