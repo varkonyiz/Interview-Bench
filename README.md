@@ -1,7 +1,8 @@
 # Interview questions
 
-A small Angular 22 app for interviewing interns and junior developers. The front page offers two
-interviews: **Angular & TypeScript** and **C#**.
+A small Angular 22 app for interviewing interns and junior developers. The front page offers three
+interviews: **Angular & TypeScript**, **C#** and **Software development basics** (OOP, clean code,
+SOLID, design patterns, testing).
 
 Every question is one page: a question, a code sample of 10 lines or less, a **Run** button, a hint and
 talking points for the interviewer. The code is editable, so you can ask "what if we change this line?"
@@ -77,6 +78,10 @@ src/app/questions/
     01-csharp-basics/
     ...
     06-practice/
+  fundamentals/                  software development basics, samples in TypeScript
+    01-object-oriented/
+    ...
+    06-practice/
 ```
 
 1. Copy a question file in the section, and give it the next number, e.g. `07-my-topic.ts`.
@@ -85,7 +90,7 @@ src/app/questions/
 
 The position in the `questions` array decides the order and the number on screen. To add a section,
 create a folder with an `index.ts` and add it to the `index.ts` of the interview. A new interview
-(another language) is a new folder next to `angular` and `csharp`, added to `src/app/questions/index.ts`.
+(another language or topic) is a new folder next to `angular`, `csharp` and `fundamentals`, added to `src/app/questions/index.ts`.
 
 `npm test` checks every question: unique URL, a hint, an answer, and at most 10 lines of code
 (practice exercises may be longer).
