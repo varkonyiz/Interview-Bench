@@ -3,7 +3,8 @@ import { Home } from './pages/home';
 import { QuestionPage } from './pages/question-page';
 
 export const routes: Routes = [
-  { path: '', component: Home, title: 'Angular interview' },
-  { path: 'q/:section/:slug', component: QuestionPage, title: 'Angular interview' },
+  { path: '', component: Home, title: 'Interview' },
+  { path: 't/:track', component: Home, title: 'Interview' },
+  { path: 'q/:track/:section/:slug', component: QuestionPage, title: 'Interview' },
   { path: '**', redirectTo: '' },
 ];

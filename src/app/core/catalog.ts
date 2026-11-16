@@ -1,5 +1,5 @@
-import { SECTIONS } from '../questions';
-import { Question, Section } from './question';
+import { TRACKS } from '../questions';
+import { Question, Section, Track } from './question';
 
 export interface Entry {
   /** Display number, e.g. "2.3" = third question of the second section. */
@@ -11,14 +11,14 @@ export interface Entry {
   question: Question;
 }
 
-export function buildCatalog(sections: Section[]): Entry[] {
+export function buildCatalog(track: Track): Entry[] {
   const entries: Entry[] = [];
-  sections.forEach((section, s) =>
+  track.sections.forEach((section, s) =>
     section.questions.forEach((question, q) =>
       entries.push({
         number: `${s + 1}.${q + 1}`,
         position: entries.length + 1,
-        link: ['/q', section.slug, question.slug],
+        link: ['/q', track.slug, section.slug, question.slug],
         section,
         question,
       }),
@@ -27,4 +27,9 @@ export function buildCatalog(sections: Section[]): Entry[] {
   return entries;
 }
 
-export const CATALOG = buildCatalog(SECTIONS);
+const CATALOGS = new Map(TRACKS.map((track) => [track.slug, buildCatalog(track)]));
+
+/** The questions of a track in order. Empty for an unknown track. */
+export function catalogOf(trackSlug: string): Entry[] {
+  return CATALOGS.get(trackSlug) ?? [];
+}

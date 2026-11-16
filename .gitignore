@@ -42,3 +42,9 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# C# runner: built by "npm run build:csharp"
+/public/csharp
+/csharp-runner/bin
+/csharp-runner/obj
+/csharp-runner/out

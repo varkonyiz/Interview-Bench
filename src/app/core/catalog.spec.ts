@@ -1,6 +1,8 @@
-import { SECTIONS } from '../questions';
-import { CATALOG, buildCatalog } from './catalog';
-import { Question, Section } from './question';
+import { TRACKS } from '../questions';
+import { Entry, buildCatalog, catalogOf } from './catalog';
+import { Question, Track } from './question';
+
+const ALL: Entry[] = TRACKS.flatMap((track) => catalogOf(track.slug));
 
 describe('catalog', () => {
   it('numbers the questions by section and position', () => {
@@ -13,31 +15,46 @@ describe('catalog', () => {
       hint: 'h',
       answer: ['a'],
     };
-    const sections: Section[] = [
-      { slug: 'a', title: 'A', questions: [question, { ...question, slug: 'q2' }] },
-      { slug: 'b', title: 'B', questions: [question] },
-    ];
-    const entries = buildCatalog(sections);
+    const track: Track = {
+      slug: 't',
+      title: 'T',
+      description: '',
+      sections: [
+        { slug: 'a', title: 'A', questions: [question, { ...question, slug: 'q2' }] },
+        { slug: 'b', title: 'B', questions: [question] },
+      ],
+    };
+    const entries = buildCatalog(track);
     expect(entries.map((e) => e.number)).toEqual(['1.1', '1.2', '2.1']);
     expect(entries.map((e) => e.position)).toEqual([1, 2, 3]);
-    expect(entries[2].link).toEqual(['/q', 'b', 'q']);
+    expect(entries[2].link).toEqual(['/q', 't', 'b', 'q']);
   });
 });
 
 // These checks protect the question files. They run for every question you add.
 describe('questions', () => {
+  it('are found by the slug of their track', () => {
+    expect(TRACKS.length).toBeGreaterThan(1);
+    for (const track of TRACKS) expect(catalogOf(track.slug).length).toBeGreaterThan(0);
+    expect(catalogOf('unknown')).toEqual([]);
+  });
+
   it('have unique URLs', () => {
-    const links = CATALOG.map((entry) => entry.link.join('/'));
+    const links = ALL.map((entry) => entry.link.join('/'));
     expect(new Set(links).size).toBe(links.length);
   });
 
   it('use URL-friendly slugs', () => {
-    for (const slug of [...SECTIONS.map((s) => s.slug), ...CATALOG.map((e) => e.question.slug)]) {
+    for (const slug of [
+      ...TRACKS.map((t) => t.slug),
+      ...ALL.map((e) => e.section.slug),
+      ...ALL.map((e) => e.question.slug),
+    ]) {
       expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     }
   });
 
-  it.each(CATALOG.map((entry) => [entry.link.join('/'), entry] as const))(
+  it.each(ALL.map((entry) => [entry.link.join('/'), entry] as const))(
     '%s is complete',
     (_, entry) => {
       const { question, section } = entry;
