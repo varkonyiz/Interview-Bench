@@ -1,0 +1,73 @@
+<div class="card">
+  <app-logo class="logo" [animated]="startup.running()" />
+  <h1 id="startup-title">Preparing the interview</h1>
+  <p class="lead">Loading the compilers and checking that every example can run.</p>
+
+  <div
+    class="bar"
+    [class.busy]="startup.running()"
+    role="progressbar"
+    aria-label="Progress"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="percent()"
+  >
+    <span [style.width.%]="percent()"></span>
+  </div>
+
+  <ul class="checks">
+    @for (check of startup.checks; track $index) {
+      <li [class]="check.state()">
+        <span class="icon" aria-hidden="true">
+          @switch (check.state()) {
+            @case ('running') {
+              <span class="spinner"></span>
+            }
+            @case ('ok') {
+              ✓
+            }
+            @case ('failed') {
+              !
+            }
+          }
+        </span>
+        <span class="text">
+          <strong>{{ check.definition.title }}</strong>
+          <span class="detail">{{ check.error() || check.definition.detail }}</span>
+        </span>
+        <span class="time">
+          @if (check.seconds() !== null) {
+            {{ check.seconds() }} s
+          }
+        </span>
+        <span class="sr-only">
+          @switch (check.state()) {
+            @case ('running') {
+              loading
+            }
+            @case ('ok') {
+              works
+            }
+            @case ('failed') {
+              does not work
+            }
+            @default {
+              waiting
+            }
+          }
+        </span>
+      </li>
+    }
+  </ul>
+
+  <p class="status" aria-live="polite">{{ status() }}</p>
+
+  <div class="actions">
+    @if (!startup.running() && startup.failed().length) {
+      <button class="button primary" (click)="startup.run()">Try again</button>
+      <button class="button" (click)="startup.dismiss()">Continue anyway</button>
+    } @else if (!startup.ready()) {
+      <button class="skip" (click)="startup.dismiss()">Start without waiting</button>
+    }
+  </div>
+</div>

@@ -23,7 +23,10 @@
   }
   <app-code-editor
     [class.with-tabs]="languages().length > 1"
-    [(code)]="code" [language]="language()" (submitted)="run()" />
+    [(code)]="code"
+    [language]="language()"
+    (submitted)="run()"
+  />
 
   <div class="toolbar">
     <button class="button primary" (click)="run()" [disabled]="runner.busy()" title="Ctrl + Enter">
@@ -46,9 +49,7 @@
   </div>
 
   @if (hintShown()) {
-    <aside class="note hint">
-      <strong>Hint:</strong> <app-rich-text [text]="v.hint" />
-    </aside>
+    <aside class="note hint"><strong>Hint:</strong> <app-rich-text [text]="v.hint" /></aside>
   }
   @if (answerShown()) {
     <aside class="note answer">

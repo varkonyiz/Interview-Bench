@@ -45,11 +45,21 @@ To run C# samples, build the runner once. It needs the [.NET 10 SDK](https://dot
 npm run build:csharp
 ```
 
+The runner works in a Web Worker (`csharp-runner/worker.js`). A program that crashes the .NET
+runtime (endless recursion, `Environment.Exit`) or never ends (an endless loop) cannot break or
+freeze the page: the worker is replaced and the next run works again. **Reset** stops a running
+program, and a program is stopped after 30 seconds.
+
 This publishes the small project in `csharp-runner/` (about 40 MB of .NET runtime and compiler) into
 `public/csharp`. The folder is not in git. Without it everything else works, and running a C# sample
 shows a message with this command. The browser downloads the runner on the first C# run only.
 
 ## How to use it in an interview
+
+When the page opens, a short startup screen loads the TypeScript, Angular and C# compilers and runs a
+tiny program with each, so the first **Run** is fast and a broken part shows up before the interview.
+It closes by itself when everything works (a few seconds; the first visit downloads about 50 MB). If
+a part fails, it says why, with **Try again** and **Continue anyway**.
 
 1. Share the screen and open a question. The candidate reads the code and says what they expect.
 2. Press **Run** (or Ctrl + Enter in the editor) and talk about the result.
@@ -165,6 +175,7 @@ To use a release: unpack the zip and double-click `start.cmd` (Windows) or run `
 | `src/app/runner/`    | Compiles and runs samples: type check, sandbox console, Angular runtime |
 | `csharp-runner/`     | The .NET project that compiles and runs C# samples in the browser       |
 | `src/app/pages/`     | The overview page and the question page                                 |
+| `src/app/startup/`   | The startup screen that loads and checks every compiler                 |
 | `src/app/ui/`        | The code editor (a textarea, no library) and inline code text           |
 
 Dependencies are only Angular, RxJS and the TypeScript compiler that every Angular project already has.
