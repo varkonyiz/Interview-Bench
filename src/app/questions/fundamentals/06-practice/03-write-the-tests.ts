@@ -5,7 +5,7 @@ export default {
   title: 'Write the tests',
   kind: 'ts',
   question:
-    'This function has at least two bugs. Write tests with `check` until you find them, then fix the function.',
+    'This function has at least two bugs. Write tests with the check helper until you find them, then fix the function.',
   code: `const check = (name: string, ok: boolean) => console.log(ok ? '✅' : '❌', name);
 
 /** Returns the price after the discount. \`percent\` is between 0 and 100. */
@@ -30,4 +30,28 @@ check('no discount', discounted(200, 0) === 200);
 
 check('10 % off 200 is 180', discounted(200, 10) === 180);
 check('100 % off is free', discounted(200, 100) === 0);`,
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `void Check(string name, bool ok) => Console.WriteLine((ok ? "✅ " : "❌ ") + name);
+
+// Returns the price after the discount. percent is between 0 and 100.
+double Discounted(double price, double percent)
+{
+    if (percent > 100) return price;
+    return price - price * (percent / 10);
+}
+
+Check("no discount", Discounted(200, 0) == 200);
+// TODO: more tests`,
+      solution: `double Discounted(double price, double percent)
+{
+    if (percent is < 0 or > 100) throw new ArgumentOutOfRangeException(nameof(percent), "Must be between 0 and 100");
+    return price - price * (percent / 100);
+}
+
+Check("10 % off 200 is 180", Discounted(200, 10) == 180);
+Check("100 % off is free", Discounted(200, 100) == 0);`,
+    },
+  ],
 } satisfies Question;

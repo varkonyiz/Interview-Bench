@@ -2,7 +2,7 @@
 
 A small Angular 22 app for interviewing interns and junior developers. The front page offers three
 interviews: **Angular & TypeScript**, **C#** and **Software development basics** (OOP, clean code,
-SOLID, design patterns, testing).
+SOLID, design patterns, testing), with every example in TypeScript and C#.
 
 Every question is one page: a question, a code sample of 10 lines or less, a **Run** button, a hint and
 talking points for the interviewer. The code is editable, so you can ask "what if we change this line?"
@@ -94,6 +94,27 @@ create a folder with an `index.ts` and add it to the `index.ts` of the interview
 
 `npm test` checks every question: unique URL, a hint, an answer, and at most 10 lines of code
 (practice exercises may be longer).
+
+### The same example in more languages
+
+A question can carry its example in other languages too. The question page then shows tabs
+(for example **TypeScript | C#**), and the chosen language stays selected on the next questions.
+All software development basics questions have a TypeScript and a C# version.
+
+```ts
+alternatives: [
+  {
+    kind: 'csharp',
+    code: `...`, // required, at most 10 lines like the main code
+    question: '...', // optional: only when the text must differ, e.g. method names
+    answer: ['...'], // optional, replaces all talking points
+    solution: `...`, // practice only; never taken from the other language
+  },
+],
+```
+
+Texts that are not given are taken from the main version, so write them language-neutral where you
+can (for example "the commented line" instead of a line number).
 
 ### Rules for the code samples
 

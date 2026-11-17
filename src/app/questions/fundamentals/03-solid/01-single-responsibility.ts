@@ -22,4 +22,19 @@ report.save();`,
     'Here a new e-mail provider, a new file format and a new layout all touch the same class.',
     'Fix: split it, e.g. `ReportFormatter`, `ReportStorage`, `Mailer`. Each is small and easy to test.',
   ],
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `var report = new Report(["sales up", "costs down"]);
+Console.WriteLine(report.Format());
+report.Save();
+
+class Report(string[] lines)
+{
+    public string Format() => string.Join(", ", lines.Select(line => "- " + line));
+    public void Save() => Console.WriteLine("saving to disk...");
+    public void Email(string to) => Console.WriteLine("sending to " + to);
+}`,
+    },
+  ],
 } satisfies Question;

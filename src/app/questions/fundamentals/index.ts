@@ -9,7 +9,7 @@ import practice from './06-practice';
 export default {
   slug: 'fundamentals',
   title: 'Software development basics',
-  description: 'OOP, clean code, SOLID, design patterns and testing.',
+  description: 'OOP, clean code, SOLID, design patterns and testing, in TypeScript or C#.',
   // In the recommended order of the interview.
   sections: [objectOriented, cleanCode, solid, designPatterns, testing, practice],
 } satisfies Track;

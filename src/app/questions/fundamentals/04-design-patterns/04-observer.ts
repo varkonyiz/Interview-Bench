@@ -22,4 +22,25 @@ newsletter.publish('second issue');`,
     'We use it every day: DOM events, `EventEmitter`, RxJS observables, signals.',
     'Follow-up: what is missing here? (unsubscribe; forgotten listeners are a classic memory leak)',
   ],
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `var newsletter = new Newsletter();
+newsletter.Published += news => Console.WriteLine("Anna reads: " + news);
+newsletter.Publish("first issue");
+newsletter.Published += news => Console.WriteLine("Ben reads: " + news);
+newsletter.Publish("second issue");
+class Newsletter
+{
+    public event Action<string>? Published;
+    public void Publish(string news) => Published?.Invoke(news);
+}`,
+      answer: [
+        'Anna reads both issues, Ben only the second.',
+        'Observer: one side publishes, any number of listeners react. The publisher does not know who they are.',
+        'C# has the pattern built in: `event` and `+=`. We meet it in UI events, `INotifyPropertyChanged` and `IObservable<T>`.',
+        'Follow-up: what is missing here? (unsubscribe with `-=`; forgotten handlers are a classic memory leak)',
+      ],
+    },
+  ],
 } satisfies Question;

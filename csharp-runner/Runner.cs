@@ -17,7 +17,9 @@ public static partial class Runner
             .WithNullableContextOptions(NullableContextOptions.Enable)
             .WithUsings(Usings)
             .WithOptimizationLevel(OptimizationLevel.Release)
-            .WithConcurrentBuild(false);
+            .WithConcurrentBuild(false)
+            // "Local function declared but never used": only noise, e.g. a test helper before the first test.
+            .WithSpecificDiagnosticOptions([new("CS8321", ReportDiagnostic.Suppress)]);
 
     [JSImport("write", "host")]
     private static partial void Write(int run, string level, string text);

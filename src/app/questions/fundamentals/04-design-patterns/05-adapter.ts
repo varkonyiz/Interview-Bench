@@ -23,4 +23,19 @@ new PrinterAdapter(new OldPrinter()).print('hello');`,
     'Typical use: wrapping a third-party library, so the rest of the app does not depend on it directly.',
     'Follow-up: what do we gain when the library is replaced one day?',
   ],
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `new PrinterAdapter(new OldPrinter()).Print("hello");
+
+class OldPrinter
+{
+    public void PrintText(string text, int copies) => Console.WriteLine(string.Concat(Enumerable.Repeat(text, copies)));
+}
+interface IPrinter { void Print(string text); }
+class PrinterAdapter(OldPrinter old) : IPrinter { public void Print(string text) => old.PrintText(text, 1); }`,
+      question:
+        'Our code wants an `IPrinter`, but we only have an `OldPrinter`. What does the adapter do?',
+    },
+  ],
 } satisfies Question;
