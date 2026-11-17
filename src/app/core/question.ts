@@ -18,6 +18,21 @@ export interface Question {
   answer: string[];
   /** Optional sample solution (practice exercises). */
   solution?: string;
+  /**
+   * The same example in other languages, shown as tabs above the editor. Only `code` is required:
+   * `question`, `hint` and `answer` fall back to the main version when they would read the same.
+   * `solution` never falls back, because it is written in one language.
+   */
+  alternatives?: Alternative[];
+}
+
+export interface Alternative {
+  kind: QuestionKind;
+  code: string;
+  question?: string;
+  hint?: string;
+  answer?: string[];
+  solution?: string;
 }
 
 export interface Section {

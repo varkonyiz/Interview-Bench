@@ -22,4 +22,25 @@ console.log(isEvenClever(4), isEvenLong(4), isEven(4));`,
     'KISS: choose the simplest solution that works. Simple code has fewer bugs and is easier to change.',
     'Follow-up: what makes code readable for you? (names, small functions, no surprises)',
   ],
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `bool IsEvenClever(int n) => (n & 1) == 0;
+
+bool IsEvenLong(int n)
+{
+    if (n % 2 == 0) { return true; } else { return false; }
+}
+
+bool IsEven(int n) => n % 2 == 0;
+
+Console.WriteLine($"{IsEvenClever(4)} {IsEvenLong(4)} {IsEven(4)}");`,
+      answer: [
+        'All print `True`. The last one is the easiest to read.',
+        'The clever one needs a moment to decode. The long one says a simple thing with a lot of noise.',
+        'KISS: choose the simplest solution that works. Simple code has fewer bugs and is easier to change.',
+        'Follow-up: what makes code readable for you? (names, small methods, no surprises)',
+      ],
+    },
+  ],
 } satisfies Question;

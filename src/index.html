@@ -6,9 +6,64 @@
     <base href="./" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <meta name="theme-color" content="#4f9a2c" />
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      /* Shown until the app has started; the app's startup screen then takes over. */
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 18px;
+        background: light-dark(#f4f8f1, #121812);
+        color: light-dark(#5b6b5f, #9aab9c);
+        font:
+          16px system-ui,
+          sans-serif;
+      }
+      .boot img {
+        width: 72px;
+        height: 72px;
+      }
+      .boot span {
+        width: 28px;
+        height: 28px;
+        border: 3px solid light-dark(#e3f0db, #23331f);
+        border-top-color: #4f9a2c;
+        border-radius: 50%;
+        animation: boot-spin 0.8s linear infinite;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <div class="boot" role="status">
+        <img src="favicon.svg" alt="" />
+        <span></span>
+        Loading the interview…
+      </div>
+    </app-root>
+    <script>
+      // Browsers block the app's scripts on file:// addresses. Explain that instead of an empty page.
+      if (location.protocol === 'file:') {
+        document.body.innerHTML =
+          '<main style="max-width:640px;margin:48px auto;padding:0 16px;font:17px/1.6 system-ui,sans-serif">' +
+          '<h1>Start the app with a local web server</h1>' +
+          '<p>Browsers do not run this app when <code>index.html</code> is opened directly from the disk.</p>' +
+          '<p><b>Windows:</b> double-click <code>start.cmd</code> in this folder.<br>' +
+          '<b>macOS / Linux:</b> run <code>./start.sh</code> in this folder.<br>' +
+          'Then open <a href="http://localhost:4200/">http://localhost:4200</a>.</p>' +
+          '<p>Only Node.js is needed: <a href="https://nodejs.org">nodejs.org</a>. See README.txt for other options.</p>' +
+          '</main>';
+      }
+    </script>
   </body>
 </html>

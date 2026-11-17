@@ -1,6 +1,7 @@
 # Builds the app for production and publishes it as a GitHub release.
 # Start it by hand: Actions > "Release" > Run workflow, and enter the version (e.g. 1.2.0).
-# Result: the tag v1.2.0 and a release with interview-1.2.0.zip, the complete static site.
+# Result: the tag v1.2.0 and a release with interview-1.2.0.zip: the complete static site plus
+# start scripts (start.cmd, start.sh, start.mjs) that serve it on http://localhost:4200.
 name: Release
 
 on:
@@ -55,6 +56,8 @@ jobs:
 
       - name: Pack
         run: |
+          # Start scripts: browsers do not run the app from a file:// address.
+          cp release/* dist/angular-interview/browser/
           cd dist/angular-interview/browser
           echo "{ \"version\": \"$VERSION\", \"commit\": \"$GITHUB_SHA\", \"built\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" }" > version.json
           zip -r -q "$GITHUB_WORKSPACE/interview-$VERSION.zip" .

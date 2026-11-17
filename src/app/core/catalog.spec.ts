@@ -62,12 +62,18 @@ describe('questions', () => {
       expect(question.question).toBeTruthy();
       expect(question.hint).toBeTruthy();
       expect(question.answer.length).toBeGreaterThan(0);
-      expect(question.code.trim()).toBe(question.code);
-      if (!section.practice) {
-        expect(
-          question.code.split('\n').length,
-          'code samples have at most 10 lines',
-        ).toBeLessThanOrEqual(10);
+      const versions = [question, ...(question.alternatives ?? [])];
+      expect(new Set(versions.map((v) => v.kind)).size, 'one version per language').toBe(
+        versions.length,
+      );
+      for (const version of versions) {
+        expect(version.code.trim()).toBe(version.code);
+        if (!section.practice) {
+          expect(
+            version.code.split('\n').length,
+            `${version.kind} code has at most 10 lines`,
+          ).toBeLessThanOrEqual(10);
+        }
       }
     },
   );

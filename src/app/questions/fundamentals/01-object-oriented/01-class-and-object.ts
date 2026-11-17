@@ -22,4 +22,25 @@ console.log(rex === bella, rex instanceof Dog);`,
     'Prints `Rex says woof | Bella says woof` and `false true`.',
     'Two objects of the same class are still two different things, like two houses from one plan.',
   ],
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `var rex = new Dog("Rex");
+var bella = new Dog("Bella");
+Console.WriteLine($"{rex.Bark()} | {bella.Bark()}");
+Console.WriteLine($"{rex == bella} {rex is Dog}");
+
+class Dog(string name)
+{
+    public string Name { get; } = name;
+    public string Bark() => Name + " says woof";
+}`,
+      answer: [
+        'A class is a blueprint: it describes data and behaviour. An object is one instance, created with `new`.',
+        'One class, two objects. Each object has its own data (`Name`) and shares the behaviour (`Bark`).',
+        'Prints `Rex says woof | Bella says woof` and `False True`.',
+        'Two objects of the same class are still two different things, like two houses from one plan.',
+      ],
+    },
+  ],
 } satisfies Question;

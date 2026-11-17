@@ -8,16 +8,16 @@
 :host:focus-within {
   border-color: var(--accent);
 }
-.sizer {
-  position: relative;
-  display: inline-block;
+.frame {
+  display: flex;
+  width: max-content;
   min-width: 100%;
-  vertical-align: top;
 }
 pre,
-textarea {
+textarea,
+.gutter {
   margin: 0;
-  padding: 14px 16px;
+  padding: 14px 16px 14px 12px;
   border: 0;
   font: inherit;
   font-family: var(--mono);
@@ -25,6 +25,36 @@ textarea {
   line-height: 1.6;
   white-space: pre;
   tab-size: 2;
+}
+
+/* Line numbers. Sticky, so they stay visible when long lines scroll sideways. */
+.gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 3.2em;
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.gutter span {
+  opacity: 0.75;
+}
+.gutter .current {
+  color: var(--accent);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.sizer {
+  position: relative;
+  flex: 1 0 auto;
 }
 pre {
   color: var(--code-fg);

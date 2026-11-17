@@ -22,4 +22,18 @@ console.log(new Car(new Engine()).start());`,
     'With inheritance we would need `CarWithRadio`, `ElectricCarWithRadio`, ... one class per combination.',
     'Rule of thumb: prefer composition. Use inheritance only for a real "is a" relation.',
   ],
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `Console.WriteLine(new Car(new Engine(), new Radio()).Start());
+Console.WriteLine(new Car(new Engine()).Start());
+
+class Engine { public string Start() => "engine on"; }
+class Radio { public string Play() => "music on"; }
+class Car(Engine engine, Radio? radio = null)
+{
+    public string Start() => $"{engine.Start()}, {radio?.Play() ?? "silence"}";
+}`,
+    },
+  ],
 } satisfies Question;

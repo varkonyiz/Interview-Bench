@@ -38,4 +38,32 @@ class OrderService {
 const withOrders = (count: number): OrderDatabase => ({ countOrders: () => count });
 check('the tenth order is free', new OrderService(withOrders(9)).priceFor(50) === 0);
 check('the fifth order is paid', new OrderService(withOrders(4)).priceFor(50) === 50);`,
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `void Check(string name, bool ok) => Console.WriteLine((ok ? "✅ " : "❌ ") + name);
+
+Console.WriteLine(new OrderService().PriceFor(50));
+
+class Database { public int CountOrders() => Random.Shared.Next(20); } // stands in for a real database
+
+class OrderService
+{
+    private readonly Database database = new();
+    public decimal PriceFor(decimal amount) => (database.CountOrders() + 1) % 10 == 0 ? 0 : amount;
+}`,
+      solution: `interface IOrderDatabase { int CountOrders(); }
+
+class OrderService(IOrderDatabase database)
+{
+    public decimal PriceFor(decimal amount) => (database.CountOrders() + 1) % 10 == 0 ? 0 : amount;
+}
+
+class FakeDatabase(int count) : IOrderDatabase { public int CountOrders() => count; }
+
+// Tests, above the classes:
+Check("the tenth order is free", new OrderService(new FakeDatabase(9)).PriceFor(50) == 0);
+Check("the fifth order is paid", new OrderService(new FakeDatabase(4)).PriceFor(50) == 50);`,
+    },
+  ],
 } satisfies Question;

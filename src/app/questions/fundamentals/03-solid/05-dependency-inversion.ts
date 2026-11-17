@@ -21,4 +21,24 @@ new OrderService().placeOrder('book');`,
     'Fix: `interface Database { save(text: string): void }` and pass it in through the constructor.',
     'Now a test can pass a fake database. Passing dependencies in is called dependency injection.',
   ],
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `new OrderService().PlaceOrder("book");
+
+class MySqlDatabase { public void Save(string text) => Console.WriteLine("MySQL: " + text); }
+
+class OrderService
+{
+    private readonly MySqlDatabase database = new();
+    public void PlaceOrder(string item) => database.Save("order " + item);
+}`,
+      answer: [
+        'Prints `MySQL: order book`. The service creates its own database, so it is glued to MySQL.',
+        'Dependency inversion: depend on an abstraction (an interface), not on a concrete class.',
+        'Fix: `interface IDatabase { void Save(string text); }` and pass it in through the constructor.',
+        'Now a test can pass a fake database. In ASP.NET Core the dependency injection container passes it in for us.',
+      ],
+    },
+  ],
 } satisfies Question;

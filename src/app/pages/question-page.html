@@ -1,11 +1,32 @@
 @if (entry(); as e) {
+  @let v = view()!;
   <p class="crumbs">{{ e.section.title }} · question {{ e.position }} of {{ catalog().length }}</p>
   <h1>
     <span class="num">{{ e.number }}</span> {{ e.question.title }}
   </h1>
-  <p class="question"><app-rich-text [text]="e.question.question" /></p>
+  <p class="question"><app-rich-text [text]="v.question" /></p>
 
-  <app-code-editor [(code)]="code" [language]="language()" (submitted)="run()" />
+  @if (languages().length > 1) {
+    <div class="tabs" role="tablist" aria-label="Language of the example">
+      @for (kind of languages(); track kind) {
+        <button
+          class="tab"
+          role="tab"
+          [class.active]="kind === v.kind"
+          [attr.aria-selected]="kind === v.kind"
+          (click)="switchLanguage(kind)"
+        >
+          {{ labels[kind] }}
+        </button>
+      }
+    </div>
+  }
+  <app-code-editor
+    [class.with-tabs]="languages().length > 1"
+    [(code)]="code"
+    [language]="language()"
+    (submitted)="run()"
+  />
 
   <div class="toolbar">
     <button class="button primary" (click)="run()" [disabled]="runner.busy()" title="Ctrl + Enter">
@@ -28,19 +49,17 @@
   </div>
 
   @if (hintShown()) {
-    <aside class="note hint">
-      <strong>Hint:</strong> <app-rich-text [text]="e.question.hint" />
-    </aside>
+    <aside class="note hint"><strong>Hint:</strong> <app-rich-text [text]="v.hint" /></aside>
   }
   @if (answerShown()) {
     <aside class="note answer">
       <strong>Talking points</strong>
       <ul>
-        @for (point of e.question.answer; track $index) {
+        @for (point of v.answer; track $index) {
           <li><app-rich-text [text]="point" /></li>
         }
       </ul>
-      @if (e.question.solution; as solution) {
+      @if (v.solution; as solution) {
         <pre class="output">{{ solution }}</pre>
       }
     </aside>
@@ -49,7 +68,7 @@
   @if (runner.diagnostics().length) {
     <section class="panel">
       <h2>
-        @switch (e.question.kind) {
+        @switch (v.kind) {
           @case ('ts') {
             Type check (the code still runs)
           }

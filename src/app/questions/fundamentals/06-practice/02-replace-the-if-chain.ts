@@ -32,4 +32,32 @@ function shippingCost(country: string, weight: number): number {
   if (!rate) throw new Error('We do not ship to ' + country);
   return rate.base + weight * rate.perKg;
 }`,
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `double ShippingCost(string country, double weight)
+{
+    if (country == "HU") return 5 + weight * 1;
+    if (country == "DE") return 8 + weight * 1.5;
+    if (country == "US") return 20 + weight * 3;
+    throw new ArgumentException("We do not ship to " + country);
+}
+
+Console.WriteLine($"{ShippingCost("HU", 2)} {ShippingCost("DE", 2)} {ShippingCost("US", 2)}");
+// expected: 7 11 26`,
+      question:
+        'A new country is added every month. Change the code so that adding a country does not touch `ShippingCost`.',
+      solution: `var rates = new Dictionary<string, (double Base, double PerKg)>
+{
+    ["HU"] = (5, 1),
+    ["DE"] = (8, 1.5),
+    ["US"] = (20, 3),
+};
+
+double ShippingCost(string country, double weight) =>
+    rates.TryGetValue(country, out var rate)
+        ? rate.Base + weight * rate.PerKg
+        : throw new ArgumentException("We do not ship to " + country);`,
+    },
+  ],
 } satisfies Question;

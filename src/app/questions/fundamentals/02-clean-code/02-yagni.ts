@@ -22,4 +22,19 @@ console.log(formatPrice(5)); // the only call in the whole app`,
     'Unused flexibility still costs: it must be read, tested and maintained.',
     'Build the simple version now. Extend it when a real need shows up.',
   ],
+  alternatives: [
+    {
+      kind: 'csharp',
+      code: `Console.WriteLine(FormatPrice(5)); // the only call in the whole app
+
+string FormatPrice(decimal price, string currency = "EUR",
+    Dictionary<decimal, string>? cache = null, List<Func<string, string>>? plugins = null)
+{
+    if (cache?.TryGetValue(price, out var cached) == true) return cached;
+    var text = price.ToString("F2") + " " + currency;
+    foreach (var plugin in plugins ?? []) text = plugin(text);
+    return text;
+}`,
+    },
+  ],
 } satisfies Question;
