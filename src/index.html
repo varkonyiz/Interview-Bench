@@ -10,5 +10,19 @@
   </head>
   <body>
     <app-root></app-root>
+    <script>
+      // Browsers block the app's scripts on file:// addresses. Explain that instead of an empty page.
+      if (location.protocol === 'file:') {
+        document.body.innerHTML =
+          '<main style="max-width:640px;margin:48px auto;padding:0 16px;font:17px/1.6 system-ui,sans-serif">' +
+          '<h1>Start the app with a local web server</h1>' +
+          '<p>Browsers do not run this app when <code>index.html</code> is opened directly from the disk.</p>' +
+          '<p><b>Windows:</b> double-click <code>start.cmd</code> in this folder.<br>' +
+          '<b>macOS / Linux:</b> run <code>./start.sh</code> in this folder.<br>' +
+          'Then open <a href="http://localhost:4200/">http://localhost:4200</a>.</p>' +
+          '<p>Only Node.js is needed: <a href="https://nodejs.org">nodejs.org</a>. See README.txt for other options.</p>' +
+          '</main>';
+      }
+    </script>
   </body>
 </html>

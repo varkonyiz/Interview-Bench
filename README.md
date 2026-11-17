@@ -129,8 +129,11 @@ and publishes.
 
 The workflow (`.github/workflows/release.yml`) runs the tests, makes a production build including the C#
 runner, and publishes a GitHub release `v1.2.0` with `interview-1.2.0.zip` attached. The zip is the
-complete static site: unpack it on any web server or open it with a local one, e.g. `npx http-server`.
-The version is stamped into `version.json` inside the package.
+complete static site plus the start scripts from `release/`. The version is stamped into `version.json`.
+
+To use a release: unpack the zip and double-click `start.cmd` (Windows) or run `./start.sh`
+(macOS, Linux). It serves the folder on http://localhost:4200 and needs only Node.js. Opening
+`index.html` directly does not work: browsers do not run the app from a `file://` address.
 
 ## How it works
 
