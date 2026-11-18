@@ -33,10 +33,22 @@ const lastWorker = () => FakeWorker.all[FakeWorker.all.length - 1];
 const tick = () => new Promise((resolve) => setTimeout(resolve));
 
 describe('CSharpEngine', () => {
-  beforeEach(() => (FakeWorker.all = []));
+  let engines: CSharpEngine[] = [];
+
+  beforeEach(() => {
+    FakeWorker.all = [];
+    engines = [];
+  });
+
+  // A run left unfinished would be rejected later by its timeout, in the middle of another test file
+  // (this failed the release on the slower CI machine). Every test must finish or stop its runs.
+  afterEach(() => {
+    expect(engines.filter((engine) => engine.running).length, 'runs left unfinished').toBe(0);
+  });
 
   async function startedEngine(timeoutMs = 1000) {
     const engine = new CSharpEngine(createWorker, timeoutMs, 1000);
+    engines.push(engine);
     const started = engine.start();
     lastWorker().send({ type: 'ready' });
     await started;
@@ -60,11 +72,12 @@ describe('CSharpEngine', () => {
 
   it('starts only one worker for several runs', async () => {
     const engine = await startedEngine();
-    engine.run('a', () => {});
-    engine.run('b', () => {});
+    const runs = [engine.run('a', () => {}), engine.run('b', () => {})];
     await tick();
     expect(FakeWorker.all.length).toBe(1);
     expect(lastWorker().posted.map((m) => m.code)).toEqual(['a', 'b']);
+    engine.stop();
+    for (const run of runs) await expect(run).rejects.toBeInstanceOf(StoppedError);
   });
 
   it('replaces the worker after a program crashed the runtime', async () => {
