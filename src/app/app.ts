@@ -8,7 +8,7 @@ import { Logo } from './ui/logo';
   imports: [RouterLink, RouterOutlet, StartupScreen, Logo],
   selector: 'app-root',
   template: `<header class="topbar" [inert]="!startup.dismissed()">
-      <a routerLink="/"><app-logo /> Interview</a>
+      <a routerLink="/"><app-logo /> Interview Bench</a>
     </header>
     <main [inert]="!startup.dismissed()"><router-outlet /></main>
     @if (!startup.dismissed()) {

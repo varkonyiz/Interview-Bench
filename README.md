@@ -1,4 +1,4 @@
-# Interview questions
+# Interview Bench
 
 A small Angular 22 app for interviewing interns and junior developers. The front page offers three
 interviews: **Angular & TypeScript**, **C#** and **Software development basics** (OOP, clean code,
@@ -34,7 +34,7 @@ helpful template errors (for example a component missing in `imports`).
 | ---------------------- | --------------------------------------------- |
 | `npm start`            | Development server with live reload           |
 | `npm test`             | Unit tests (Vitest)                           |
-| `npm run build`        | Production build in `dist/angular-interview/` |
+| `npm run build`        | Production build in `dist/interview-bench/`   |
 | `npm run build:csharp` | Builds the C# runner into `public/csharp`     |
 
 ### The C# runner
@@ -159,7 +159,7 @@ and publishes.
 **Actions → Release → Run workflow**, and enter a version such as `1.2.0`.
 
 The workflow (`.github/workflows/release.yml`) runs the tests, makes a production build including the C#
-runner, and publishes a GitHub release `v1.2.0` with `interview-1.2.0.zip` attached. The zip is the
+runner, and publishes a GitHub release `v1.2.0` with `interview-bench-1.2.0.zip` attached. The zip is the
 complete static site plus the start scripts from `release/`. The version is stamped into `version.json`.
 
 To use a release: unpack the zip and double-click `start.cmd` (Windows) or run `./start.sh`
