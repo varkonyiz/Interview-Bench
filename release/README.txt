@@ -1,5 +1,5 @@
-Interview app
-=============
+Interview Bench
+===============
 
 Browsers do not run this app when index.html is opened directly from the disk
 (a file:// address shows an empty page). Start it with a small local web server:

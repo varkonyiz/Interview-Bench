@@ -1,6 +1,6 @@
 # Builds the app for production and publishes it as a GitHub release.
 # Start it by hand: Actions > "Release" > Run workflow, and enter the version (e.g. 1.2.0).
-# Result: the tag v1.2.0 and a release with interview-1.2.0.zip: the complete static site plus
+# Result: the tag v1.2.0 and a release with interview-bench-1.2.0.zip: the complete static site plus
 # start scripts (start.cmd, start.sh, start.mjs) that serve it on http://localhost:4200.
 name: Release
 
@@ -57,16 +57,16 @@ jobs:
       - name: Pack
         run: |
           # Start scripts: browsers do not run the app from a file:// address.
-          cp release/* dist/angular-interview/browser/
-          cd dist/angular-interview/browser
+          cp release/* dist/interview-bench/browser/
+          cd dist/interview-bench/browser
           echo "{ \"version\": \"$VERSION\", \"commit\": \"$GITHUB_SHA\", \"built\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" }" > version.json
-          zip -r -q "$GITHUB_WORKSPACE/interview-$VERSION.zip" .
+          zip -r -q "$GITHUB_WORKSPACE/interview-bench-$VERSION.zip" .
 
       - name: Publish the release
         run: |
           PRERELEASE=""
           if [[ "$VERSION" == *-* ]]; then PRERELEASE="--prerelease"; fi
-          gh release create "v$VERSION" "interview-$VERSION.zip" \
+          gh release create "v$VERSION" "interview-bench-$VERSION.zip" \
             --target "$GITHUB_SHA" \
             --title "v$VERSION" \
             --generate-notes \

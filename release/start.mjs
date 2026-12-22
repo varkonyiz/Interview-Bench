@@ -50,7 +50,7 @@ server.on('error', (error) => {
 
 server.listen(port, '127.0.0.1', () => {
   const url = `http://localhost:${port}/`;
-  console.log(`Interview app: ${url}`);
+  console.log(`Interview Bench: ${url}`);
   console.log('Keep this window open while you use it. Press Ctrl+C to stop.');
   const open =
     process.platform === 'win32'
